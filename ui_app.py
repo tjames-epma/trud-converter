@@ -64,10 +64,12 @@ def get_gtin_mapping(zip_obj):
                 gtin_elem = gtin_data.find("{*}GTIN")
                 if gtin_elem is not None and amppid:
                     startdt_elem = gtin_data.find("{*}STARTDT")
+                    enddt_elem = gtin_data.find("{*}ENDDT")
                     rows.append({
                         'AMPPID': amppid,
                         'GTIN': gtin_elem.text,
                         'STARTDT': startdt_elem.text if startdt_elem is not None else None
+                        'ENDDT': enddt_elem.text if enddt_elem is not None else None
                     })
         return pd.DataFrame(rows)
 
@@ -138,6 +140,10 @@ if uploaded_file is not None:
                         if 'AMPPID' in export_df.columns:
                             export_df = export_df.drop(columns=['AMPPID'])
                         startdt = export_df.pop('STARTDT')
+                        enddt = export_df.pop('ENDDT')
+                        insert_pos = export_df.columns.get_loc('DISCCD')
+                        export_df.insert(insert_pos, 'STARTDT', startdt)
+                        export_df.insert(insert_pos + 1, 'ENDDT', enddt)
                         export_df.insert(export_df.columns.get_loc('DISCCD'), 'STARTDT', startdt)
 
                         # Sidebar Metrics
