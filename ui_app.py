@@ -68,7 +68,7 @@ def get_gtin_mapping(zip_obj):
                     rows.append({
                         'AMPPID': amppid,
                         'GTIN': gtin_elem.text,
-                        'STARTDT': startdt_elem.text if startdt_elem is not None else None
+                        'STARTDT': startdt_elem.text if startdt_elem is not None else None,
                         'ENDDT': enddt_elem.text if enddt_elem is not None else None
                     })
         return pd.DataFrame(rows)
