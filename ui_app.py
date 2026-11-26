@@ -144,7 +144,6 @@ if uploaded_file is not None:
                         insert_pos = export_df.columns.get_loc('DISCCD')
                         export_df.insert(insert_pos, 'STARTDT', startdt)
                         export_df.insert(insert_pos + 1, 'ENDDT', enddt)
-                        export_df.insert(export_df.columns.get_loc('DISCCD'), 'STARTDT', startdt)
 
                         # Sidebar Metrics
                         with st.sidebar:
